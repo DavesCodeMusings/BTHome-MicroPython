@@ -129,7 +129,7 @@ class BTHome:
 
     # There is more than one way to represent most sensor properties. This
     # dictionary maps the object id to the property name.
-    _object_id_properties = {
+    _object_id_properties = {  # noqa: RUF012 Immutable, yes, but it's a private dictionary.
         PACKET_ID_UINT8: "packet_id",  # 0x00
         BATTERY_UINT8_X1: "battery",  # 0x01
         TEMPERATURE_SINT16_X100: "temperature",  # 0x02
