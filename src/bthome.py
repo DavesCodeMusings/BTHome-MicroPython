@@ -269,7 +269,7 @@ class BTHome:
     precipitation = 0
     pressure = 0
     problem = False
-    raw = bytes()
+    raw = b""
     rotation = 0
     running = False
     safety = False
