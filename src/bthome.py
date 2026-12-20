@@ -362,9 +362,9 @@ class BTHome:
         return pack("<BQ", object_id, value)[:-2]
 
     def _pack_raw_text(self, object_id, value):
-        packed_value = pack("B", object_id) + value.encode()
-        packed_value = bytes([len(packed_value)]) + packed_value
-        return packed_value
+        encoded_value = value.encode()
+        return pack("B", object_id) + bytes([len(encoded_value)]) + encoded_value
+
 
     _object_id_functions = {  # noqa: RUF012 Immutable, yes, but it's a private dictionary.
         PACKET_ID_UINT8: _pack_int8_x1,  # 0x00
@@ -478,7 +478,8 @@ class BTHome:
 
     def pack_advertisement(self, *args):
         advertisement_bytes = self._ADVERT_FLAGS  # All BTHome adverts start this way.
-        advertisement_bytes += self._pack_raw_text(0x09, self.local_name)  # 0x09 indicates complete name
+        advert_name = b"\x09" + self.local_name.encode()  # 0x09 indicates a complete name is sent
+        advertisement_bytes += bytes([len(advert_name)]) + advert_name
         advertisement_bytes += self._pack_service_data(*args)
         if self.debug:
             print("BLE Advertisement:", advertisement_bytes.hex().upper())
