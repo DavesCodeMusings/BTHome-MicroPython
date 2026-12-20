@@ -4,8 +4,9 @@
 # See https://github.com/DavesCodeMusings/BTHome-MicroPython for more about this module.
 # Other interesting references are given as footnotes (e.g. [^1])
 
-from micropython import const
 from struct import pack
+
+from micropython import const
 
 
 class BTHome:
