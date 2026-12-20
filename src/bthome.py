@@ -365,7 +365,7 @@ class BTHome:
         packed_value = bytes([len(packed_value)]) + packed_value
         return packed_value
 
-    _object_id_functions = {
+    _object_id_functions = {  # noqa: RUF012 Immutable, yes, but it's a private dictionary.
         PACKET_ID_UINT8: _pack_int8_x1,  # 0x00
         BATTERY_UINT8_X1: _pack_int8_x1,  # 0x01
         TEMPERATURE_SINT16_X100: _pack_int16_x100,  # 0x02
