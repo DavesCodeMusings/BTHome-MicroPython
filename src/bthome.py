@@ -260,6 +260,7 @@ class BTHome:
     moisture_detected = False
     motion = False
     moving = False
+    occupancy = False
     opening = False
     plug = False
     presence = False
