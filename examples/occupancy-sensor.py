@@ -2,10 +2,11 @@
 # second while the microcontroller is awake (not in deep sleep.)
 # Some parts are ESP32 specific, but most code is portable.
 
-from machine import Pin, deepsleep
 import asyncio
+
 import aioble
 from bthome import BTHome
+from machine import Pin, deepsleep
 
 BLE_ADV_INTERVAL_uS = 250000
 AWAKE_TIME_SECS = 60  # How long to spend advertising.
