@@ -52,7 +52,9 @@ See [main.py](src/main.py) for a more robust example.
 If the device has Bluetooth and can run recent versions of MicroPython, it should work.
 
 ## Can it do more than temperature and humidity?
-My goal was to create an outdoor sensor to measure temperature, humidity, and illuminance so I could make automation decsions in Home Assistant. I've included nearly the entire list of object_ids described in the [BTHome v2 format](https://bthome.io/format), but those outside of temperature, humidity, and battery level are untested in real world scenarios.
+My goal was to create an outdoor sensor to measure temperature, humidity, and illuminance so I could make automation decisions in Home Assistant. I've included nearly the entire list of object_ids described in the [BTHome v2 format](https://bthome.io/format), but those outside of temperature, humidity, and battery level are untested in real world scenarios.
+
+EDIT: I've also wired up a 2410C occupancy sensor with an ESP32 running MicroPython 1.29 and the BTHome module. You can see it under [examples](https://github.com/DavesCodeMusings/BTHome-MicroPython/tree/main/examples).
 
 ## What about encryption?
 Sorry. Although [BTHome offers encrypted communication](https://bthome.io/encryption/), the [MicroPython AES encryption](https://docs.micropython.org/en/latest/library/cryptolib.html) implementation does not support the CCM mode required for BTHome encryption.
